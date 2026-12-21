@@ -45,3 +45,7 @@ Aether/
 - Using Flexbox effectively for page headers, detail strips, and responsive forecast rows.
 - Crafting smooth, GPU-friendly animations using `transform` and `opacity` while respecting `prefers-reduced-motion`.
 - Maintaining strict separation of concerns with zero inline styles and readable, beginner-friendly JavaScript.
+
+---
+
+Made by Sharvari
