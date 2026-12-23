@@ -23,33 +23,6 @@
         <circle cx="11" cy="11" r="6.5"></circle>
         <path d="m16 16 4.5 4.5"></path>
       </symbol>
-      <symbol id="icon-sunny" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
-      </symbol>
-      <symbol id="icon-partly-cloudy" viewBox="0 0 24 24">
-        <path d="M12 3.5V5M17.3 5.7l-1.1 1.1M20 11h-1.5M6.7 5.7l1.1 1.1"></path>
-        <path d="M9 11a3.8 3.8 0 0 1 7.2-1.1"></path>
-        <path d="M7 19h9.2a3.3 3.3 0 0 0 .3-6.6A4.5 4.5 0 0 0 7.8 11a3.9 3.9 0 0 0-.8 8Z"></path>
-      </symbol>
-      <symbol id="icon-cloudy" viewBox="0 0 24 24">
-        <path d="M6.8 18.5h10.4a3.8 3.8 0 0 0 .4-7.6A5.2 5.2 0 0 0 7.7 9.5a4.5 4.5 0 0 0-.9 9Z"></path>
-      </symbol>
-      <symbol id="icon-rainy" viewBox="0 0 24 24">
-        <path d="M6.5 14.5h10.8a3.4 3.4 0 0 0 .4-6.8A4.9 4.9 0 0 0 8.1 6.4a4.1 4.1 0 0 0-1.6 8.1Z"></path>
-        <path d="M8.5 17.5 7 20.5M12.5 17.5 11 20.5M16.5 17.5 15 20.5"></path>
-      </symbol>
-      <symbol id="icon-stormy" viewBox="0 0 24 24">
-        <path d="M6.5 14.2h10.8a3.4 3.4 0 0 0 .4-6.8A4.9 4.9 0 0 0 8.1 6.1a4.1 4.1 0 0 0-1.6 8.1Z"></path>
-        <path d="m12.8 14.5-2.6 4h3l-2.2 3.5"></path>
-      </symbol>
-      <symbol id="icon-snowy" viewBox="0 0 24 24">
-        <path d="M6.5 14.5h10.8a3.4 3.4 0 0 0 .4-6.8A4.9 4.9 0 0 0 8.1 6.4a4.1 4.1 0 0 0-1.6 8.1Z"></path>
-        <path d="M8.5 18.2h.01M12 19.6h.01M15.5 18.2h.01"></path>
-      </symbol>
-      <symbol id="icon-night" viewBox="0 0 24 24">
-        <path d="M19.2 14.9A7.8 7.8 0 0 1 9.1 4.8a8.2 8.2 0 1 0 10.1 10.1Z"></path>
-      </symbol>
       <symbol id="icon-wind" viewBox="0 0 24 24">
         <path d="M3.5 9.5h11a2.5 2.5 0 1 0-2.5-2.5M3.5 13.5h14.5a2.5 2.5 0 1 1-2.5 2.5M3.5 17.5h7.5"></path>
       </symbol>
@@ -128,10 +101,10 @@
       <div class="header-meta" aria-label="Active location and local time">
         <span class="location-pill">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-pin"></use></svg>
-          <span id="header-location">Vadodara, IN</span>
+          <span id="header-location"></span>
         </span>
         <span class="meta-divider" aria-hidden="true"></span>
-        <time id="header-time" class="local-time" datetime="2026-12-21T13:50">01:50 PM</time>
+        <time id="header-time" class="local-time" datetime=""></time>
       </div>
 
       <div class="header-controls" role="group" aria-label="Display preferences">
@@ -139,14 +112,14 @@
           <button
             type="button"
             class="unit-btn is-active"
-            data-unit="c"
+            data-unit="C"
             aria-pressed="true"
             aria-label="Show temperatures in Celsius"
           >°C</button>
           <button
             type="button"
             class="unit-btn"
-            data-unit="f"
+            data-unit="F"
             aria-pressed="false"
             aria-label="Show temperatures in Fahrenheit"
           >°F</button>
@@ -191,67 +164,60 @@
                 id="city-search"
                 name="city"
                 class="search-input"
-                value="Vadodara"
-                placeholder="Search sample city (e.g. Vadodara, London, Tokyo)"
+                placeholder="Enter a city name (e.g. Vadodara, Mumbai, Tokyo)"
                 list="city-suggestions"
                 autocomplete="off"
                 aria-describedby="search-status"
               >
               <datalist id="city-suggestions">
                 <option value="Vadodara"></option>
-                <option value="Dubai"></option>
-                <option value="London"></option>
                 <option value="Mumbai"></option>
-                <option value="Reykjavik"></option>
-                <option value="Tokyo"></option>
-                <option value="Zurich"></option>
                 <option value="Bengaluru"></option>
+                <option value="London"></option>
+                <option value="Tokyo"></option>
+                <option value="Dubai"></option>
+                <option value="Reykjavik"></option>
+                <option value="Zurich"></option>
               </datalist>
             </div>
             <button type="submit" class="search-button">Search</button>
           </div>
-          <p id="search-status" class="search-status" role="status" aria-live="polite">
-            Showing sample conditions for Vadodara, India.
-          </p>
+          <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
         </form>
       </section>
 
-      <!-- B. Current Weather — Hero Section -->
+      <!-- B. Current Weather — Hero Section (populated dynamically by script.js) -->
       <section class="hero-section enter-stagger enter-2" aria-labelledby="current-location">
         <div class="hero-card">
           <div class="hero-main">
             <div class="hero-copy">
               <div class="hero-heading-group">
-                <p id="current-date" class="hero-date">Monday, 21 December</p>
-                <h1 id="current-location" class="hero-location">Vadodara, India</h1>
+                <p id="current-date" class="hero-date"></p>
+                <h1 id="current-location" class="hero-location"></h1>
               </div>
 
               <div class="hero-temp-row">
                 <p class="hero-temp" id="current-temp" aria-live="polite">
-                  <span class="temp-value" id="current-temp-value">29</span><span class="temp-degree" aria-hidden="true">°</span>
-                  <span class="sr-only" id="current-temp-unit-label">degrees Celsius</span>
+                  <span class="temp-value" id="current-temp-value"></span><span class="temp-degree" aria-hidden="true">°</span>
+                  <span class="sr-only" id="current-temp-unit-label"></span>
                 </p>
 
                 <div class="hero-condition-group">
                   <div class="condition-badge">
-                    <svg class="icon icon-md" id="current-condition-icon" aria-hidden="true">
-                      <use href="#icon-partly-cloudy"></use>
-                    </svg>
-                    <span id="current-condition">Partly Cloudy</span>
+                    <span class="weather-emoji hero-emoji" id="current-condition-emoji" aria-hidden="true"></span>
+                    <span id="current-condition"></span>
                   </div>
                   <p class="hero-range" aria-label="Temperature summary">
-                    <span>Feels like <strong id="current-feels">31°</strong></span>
+                    <span>Feels like <strong id="current-feels"></strong></span>
                     <span class="range-sep" aria-hidden="true">·</span>
-                    <span>H <strong id="current-high">32°</strong></span>
+                    <span>H <strong id="current-high"></strong></span>
                     <span class="range-sep" aria-hidden="true">·</span>
-                    <span>L <strong id="current-low">22°</strong></span>
+                    <span>L <strong id="current-low"></strong></span>
                   </p>
                 </div>
               </div>
 
-              <p id="current-description" class="hero-description">
-                Soft afternoon haze drifting over warm skies with a light westerly breeze.
-              </p>
+              <p id="current-description" class="hero-description"></p>
             </div>
 
             <!-- CSS-only atmospheric sculptural illustration -->
@@ -285,7 +251,7 @@
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-wind"></use></svg>
                 <span>Wind</span>
               </dt>
-              <dd class="metric-value" id="current-wind">12 km/h</dd>
+              <dd class="metric-value" id="current-wind"></dd>
             </div>
 
             <div class="metric-item">
@@ -293,7 +259,7 @@
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-humidity"></use></svg>
                 <span>Humidity</span>
               </dt>
-              <dd class="metric-value" id="current-humidity">64%</dd>
+              <dd class="metric-value" id="current-humidity"></dd>
             </div>
 
             <div class="metric-item">
@@ -301,7 +267,7 @@
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-sunrise"></use></svg>
                 <span>Sunrise</span>
               </dt>
-              <dd class="metric-value" id="current-sunrise">06:58 AM</dd>
+              <dd class="metric-value" id="current-sunrise"></dd>
             </div>
 
             <div class="metric-item">
@@ -309,7 +275,7 @@
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-sunset"></use></svg>
                 <span>Sunset</span>
               </dt>
-              <dd class="metric-value" id="current-sunset">06:03 PM</dd>
+              <dd class="metric-value" id="current-sunset"></dd>
             </div>
           </dl>
         </div>
@@ -335,77 +301,8 @@
           <p class="section-hint">Daily outlook</p>
         </div>
 
-        <div class="forecast-row" id="forecast-row" role="list" aria-label="Seven-day weather forecast">
-          <article class="forecast-card" role="listitem" aria-current="date" data-day-index="0">
-            <p class="forecast-day">Monday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-partly-cloudy"></use></svg>
-            <p class="forecast-condition">Partly Cloudy</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>29°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>22°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="1">
-            <p class="forecast-day">Tuesday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-sunny"></use></svg>
-            <p class="forecast-condition">Sunny</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>31°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>23°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="2">
-            <p class="forecast-day">Wednesday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-cloudy"></use></svg>
-            <p class="forecast-condition">Cloudy</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>28°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>21°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="3">
-            <p class="forecast-day">Thursday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-rainy"></use></svg>
-            <p class="forecast-condition">Rainy</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>26°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>20°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="4">
-            <p class="forecast-day">Friday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-sunny"></use></svg>
-            <p class="forecast-condition">Sunny</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>32°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>24°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="5">
-            <p class="forecast-day">Saturday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-cloudy"></use></svg>
-            <p class="forecast-condition">Cloudy</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>27°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>21°</span>
-            </p>
-          </article>
-
-          <article class="forecast-card" role="listitem" data-day-index="6">
-            <p class="forecast-day">Sunday</p>
-            <svg class="icon forecast-icon" aria-hidden="true"><use href="#icon-sunny"></use></svg>
-            <p class="forecast-condition">Sunny</p>
-            <p class="forecast-temps">
-              <span class="temp-high"><span class="sr-only">High </span>30°</span>
-              <span class="temp-low"><span class="sr-only">Low </span>22°</span>
-            </p>
-          </article>
-        </div>
+        <!-- Populated dynamically by renderForecast(days) in script.js -->
+        <div class="forecast-row" id="forecast-row" role="list" aria-label="Seven-day weather forecast"></div>
       </section>
     </main>
 

@@ -1,251 +1,43 @@
 /* ==========================================================================
-   AETHER — Premium Atmospheric Weather Dashboard
-   JavaScript: Sample city search, theme switching, unit conversion,
-   and accessibility preference controls (no external APIs or libraries).
+   AETHER — Data-Driven Atmospheric Weather Dashboard (Week 2)
+   JavaScript: Central weather data object, dynamic DOM rendering,
+   weather emoji helper, °C/°F conversion, city search & theme switching.
    ========================================================================== */
 
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. PREDEFINED SAMPLE WEATHER DATA (temperatures stored in Celsius)
+     1. SAMPLE WEATHER DATA (All temperatures are ALWAYS stored in Celsius)
      ------------------------------------------------------------------------ */
-  const WEATHER_DATA = {
-    vadodara: {
-      city: "Vadodara",
-      country: "India",
-      shortLocation: "Vadodara, IN",
-      timeZone: "Asia/Kolkata",
-      date: "Monday, 21 December",
-      tempC: 29,
-      feelsLikeC: 31,
-      highC: 32,
-      lowC: 22,
-      condition: "Partly Cloudy",
-      icon: "icon-partly-cloudy",
-      weather: "cloudy",
-      description:
-        "Soft afternoon haze drifting over warm skies with a light westerly breeze.",
-      wind: "12 km/h",
-      humidity: "64%",
-      sunrise: "06:58 AM",
-      sunset: "06:03 PM",
-      forecast: [
-        { day: "Monday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 29, lowC: 22 },
-        { day: "Tuesday", condition: "Sunny", icon: "icon-sunny", highC: 31, lowC: 23 },
-        { day: "Wednesday", condition: "Cloudy", icon: "icon-cloudy", highC: 28, lowC: 21 },
-        { day: "Thursday", condition: "Rainy", icon: "icon-rainy", highC: 26, lowC: 20 },
-        { day: "Friday", condition: "Sunny", icon: "icon-sunny", highC: 32, lowC: 24 },
-        { day: "Saturday", condition: "Cloudy", icon: "icon-cloudy", highC: 27, lowC: 21 },
-        { day: "Sunday", condition: "Sunny", icon: "icon-sunny", highC: 30, lowC: 22 }
-      ]
-    },
-    dubai: {
-      city: "Dubai",
-      country: "UAE",
-      shortLocation: "Dubai, AE",
-      timeZone: "Asia/Dubai",
-      date: "Monday, 21 December",
-      tempC: 34,
-      feelsLikeC: 36,
-      highC: 35,
-      lowC: 24,
-      condition: "Sunny",
-      icon: "icon-sunny",
-      weather: "sunny",
-      description:
-        "Clear golden light across an open horizon with dry desert air and steady warmth.",
-      wind: "16 km/h",
-      humidity: "38%",
-      sunrise: "07:03 AM",
-      sunset: "05:37 PM",
-      forecast: [
-        { day: "Monday", condition: "Sunny", icon: "icon-sunny", highC: 35, lowC: 24 },
-        { day: "Tuesday", condition: "Sunny", icon: "icon-sunny", highC: 34, lowC: 23 },
-        { day: "Wednesday", condition: "Sunny", icon: "icon-sunny", highC: 33, lowC: 22 },
-        { day: "Thursday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 32, lowC: 22 },
-        { day: "Friday", condition: "Sunny", icon: "icon-sunny", highC: 34, lowC: 23 },
-        { day: "Saturday", condition: "Sunny", icon: "icon-sunny", highC: 35, lowC: 24 },
-        { day: "Sunday", condition: "Sunny", icon: "icon-sunny", highC: 33, lowC: 23 }
-      ]
-    },
-    london: {
-      city: "London",
-      country: "United Kingdom",
-      shortLocation: "London, UK",
-      timeZone: "Europe/London",
-      date: "Monday, 21 December",
-      tempC: 11,
-      feelsLikeC: 9,
-      highC: 12,
-      lowC: 7,
-      condition: "Rainy",
-      icon: "icon-rainy",
-      weather: "rainy",
-      description:
-        "Steady light rain drifting over slate rooftops with cool, damp evening air.",
-      wind: "19 km/h",
-      humidity: "86%",
-      sunrise: "08:04 AM",
-      sunset: "03:53 PM",
-      forecast: [
-        { day: "Monday", condition: "Rainy", icon: "icon-rainy", highC: 12, lowC: 7 },
-        { day: "Tuesday", condition: "Cloudy", icon: "icon-cloudy", highC: 11, lowC: 6 },
-        { day: "Wednesday", condition: "Rainy", icon: "icon-rainy", highC: 10, lowC: 5 },
-        { day: "Thursday", condition: "Cloudy", icon: "icon-cloudy", highC: 10, lowC: 6 },
-        { day: "Friday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 12, lowC: 7 },
-        { day: "Saturday", condition: "Rainy", icon: "icon-rainy", highC: 11, lowC: 6 },
-        { day: "Sunday", condition: "Cloudy", icon: "icon-cloudy", highC: 10, lowC: 5 }
-      ]
-    },
-    mumbai: {
-      city: "Mumbai",
-      country: "India",
-      shortLocation: "Mumbai, IN",
-      timeZone: "Asia/Kolkata",
-      date: "Monday, 21 December",
-      tempC: 27,
-      feelsLikeC: 30,
-      highC: 29,
-      lowC: 24,
-      condition: "Stormy",
-      icon: "icon-stormy",
-      weather: "stormy",
-      description:
-        "Dark coastal cloud banks rolling inland with occasional distant lightning and gusty winds.",
-      wind: "28 km/h",
-      humidity: "84%",
-      sunrise: "07:08 AM",
-      sunset: "06:06 PM",
-      forecast: [
-        { day: "Monday", condition: "Stormy", icon: "icon-stormy", highC: 29, lowC: 24 },
-        { day: "Tuesday", condition: "Rainy", icon: "icon-rainy", highC: 28, lowC: 23 },
-        { day: "Wednesday", condition: "Cloudy", icon: "icon-cloudy", highC: 29, lowC: 24 },
-        { day: "Thursday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 30, lowC: 24 },
-        { day: "Friday", condition: "Sunny", icon: "icon-sunny", highC: 31, lowC: 25 },
-        { day: "Saturday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 30, lowC: 24 },
-        { day: "Sunday", condition: "Rainy", icon: "icon-rainy", highC: 28, lowC: 23 }
-      ]
-    },
-    reykjavik: {
-      city: "Reykjavik",
-      country: "Iceland",
-      shortLocation: "Reykjavik, IS",
-      timeZone: "Atlantic/Reykjavik",
-      date: "Monday, 21 December",
-      tempC: -2,
-      feelsLikeC: -6,
-      highC: 0,
-      lowC: -5,
-      condition: "Snowy",
-      icon: "icon-snowy",
-      weather: "snowy",
-      description:
-        "Quiet snowfall under pale northern twilight with crisp, still air along the harbor.",
-      wind: "14 km/h",
-      humidity: "78%",
-      sunrise: "11:22 AM",
-      sunset: "03:29 PM",
-      forecast: [
-        { day: "Monday", condition: "Snowy", icon: "icon-snowy", highC: 0, lowC: -5 },
-        { day: "Tuesday", condition: "Snowy", icon: "icon-snowy", highC: -1, lowC: -6 },
-        { day: "Wednesday", condition: "Cloudy", icon: "icon-cloudy", highC: 1, lowC: -4 },
-        { day: "Thursday", condition: "Snowy", icon: "icon-snowy", highC: -2, lowC: -7 },
-        { day: "Friday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 1, lowC: -4 },
-        { day: "Saturday", condition: "Cloudy", icon: "icon-cloudy", highC: 2, lowC: -3 },
-        { day: "Sunday", condition: "Snowy", icon: "icon-snowy", highC: 0, lowC: -5 }
-      ]
-    },
-    tokyo: {
-      city: "Tokyo",
-      country: "Japan",
-      shortLocation: "Tokyo, JP",
-      timeZone: "Asia/Tokyo",
-      date: "Monday, 21 December",
-      tempC: 14,
-      feelsLikeC: 13,
-      highC: 17,
-      lowC: 9,
-      condition: "Clear Night",
-      icon: "icon-night",
-      weather: "night",
-      description:
-        "Calm, starlit sky over the bay with crisp visibility and a gentle cool breeze.",
-      wind: "9 km/h",
-      humidity: "52%",
-      sunrise: "06:47 AM",
-      sunset: "04:32 PM",
-      forecast: [
-        { day: "Monday", condition: "Clear Night", icon: "icon-night", highC: 17, lowC: 9 },
-        { day: "Tuesday", condition: "Sunny", icon: "icon-sunny", highC: 18, lowC: 10 },
-        { day: "Wednesday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 16, lowC: 9 },
-        { day: "Thursday", condition: "Cloudy", icon: "icon-cloudy", highC: 15, lowC: 8 },
-        { day: "Friday", condition: "Rainy", icon: "icon-rainy", highC: 13, lowC: 7 },
-        { day: "Saturday", condition: "Sunny", icon: "icon-sunny", highC: 16, lowC: 8 },
-        { day: "Sunday", condition: "Sunny", icon: "icon-sunny", highC: 17, lowC: 9 }
-      ]
-    },
-    zurich: {
-      city: "Zurich",
-      country: "Switzerland",
-      shortLocation: "Zurich, CH",
-      timeZone: "Europe/Zurich",
-      date: "Monday, 21 December",
-      tempC: 6,
-      feelsLikeC: 4,
-      highC: 8,
-      lowC: 2,
-      condition: "Cloudy",
-      icon: "icon-cloudy",
-      weather: "cloudy",
-      description:
-        "Layered winter clouds settling softly above the lake with calm, cool conditions.",
-      wind: "10 km/h",
-      humidity: "74%",
-      sunrise: "08:11 AM",
-      sunset: "04:39 PM",
-      forecast: [
-        { day: "Monday", condition: "Cloudy", icon: "icon-cloudy", highC: 8, lowC: 2 },
-        { day: "Tuesday", condition: "Snowy", icon: "icon-snowy", highC: 4, lowC: -1 },
-        { day: "Wednesday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 6, lowC: 1 },
-        { day: "Thursday", condition: "Cloudy", icon: "icon-cloudy", highC: 7, lowC: 2 },
-        { day: "Friday", condition: "Rainy", icon: "icon-rainy", highC: 8, lowC: 3 },
-        { day: "Saturday", condition: "Snowy", icon: "icon-snowy", highC: 3, lowC: -2 },
-        { day: "Sunday", condition: "Sunny", icon: "icon-sunny", highC: 5, lowC: -1 }
-      ]
-    },
-    bengaluru: {
-      city: "Bengaluru",
-      country: "India",
-      shortLocation: "Bengaluru, IN",
-      timeZone: "Asia/Kolkata",
-      date: "Monday, 21 December",
-      tempC: 25,
-      feelsLikeC: 26,
-      highC: 27,
-      lowC: 17,
-      condition: "Sunny",
-      icon: "icon-sunny",
-      weather: "sunny",
-      description:
-        "Crisp sunlight filtering through tree-lined streets with comfortable, breezy air.",
-      wind: "13 km/h",
-      humidity: "55%",
-      sunrise: "06:36 AM",
-      sunset: "05:59 PM",
-      forecast: [
-        { day: "Monday", condition: "Sunny", icon: "icon-sunny", highC: 27, lowC: 17 },
-        { day: "Tuesday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 26, lowC: 16 },
-        { day: "Wednesday", condition: "Sunny", icon: "icon-sunny", highC: 28, lowC: 17 },
-        { day: "Thursday", condition: "Sunny", icon: "icon-sunny", highC: 27, lowC: 17 },
-        { day: "Friday", condition: "Cloudy", icon: "icon-cloudy", highC: 25, lowC: 16 },
-        { day: "Saturday", condition: "Partly Cloudy", icon: "icon-partly-cloudy", highC: 26, lowC: 17 },
-        { day: "Sunday", condition: "Sunny", icon: "icon-sunny", highC: 27, lowC: 17 }
-      ]
-    }
+  const sampleWeather = {
+    city: "Vadodara",
+    country: "India",
+    timeZone: "Asia/Kolkata",
+    date: "Monday, 21 December",
+    temp: 29,
+    condition: "Partly Cloudy",
+    feelsLike: 31,
+    high: 32,
+    low: 22,
+    windSpeed: "12 km/h",
+    humidity: "64%",
+    sunrise: "06:58 AM",
+    sunset: "06:03 PM",
+    description:
+      "Soft afternoon haze drifting over warm skies with a light westerly breeze.",
+    daily: [
+      { day: "Monday", condition: "Cloudy", max: 29, min: 22 },
+      { day: "Tuesday", condition: "Sunny", max: 31, min: 23 },
+      { day: "Wednesday", condition: "Cloudy", max: 28, min: 21 },
+      { day: "Thursday", condition: "Rainy", max: 26, min: 20 },
+      { day: "Friday", condition: "Sunny", max: 32, min: 24 },
+      { day: "Saturday", condition: "Cloudy", max: 27, min: 21 },
+      { day: "Sunday", condition: "Sunny", max: 30, min: 22 }
+    ]
   };
 
-  /* Matching browser chrome theme-color per weather state */
+  /* Matching browser chrome theme-color per weather atmosphere */
   const THEME_COLORS = {
     sunny: "#0d3a6b",
     cloudy: "#273444",
@@ -255,15 +47,14 @@
     night: "#040811"
   };
 
-  const AVAILABLE_CITIES = Object.values(WEATHER_DATA)
-    .map((item) => item.city)
-    .join(", ");
-
   /* ------------------------------------------------------------------------
      2. APPLICATION STATE & DOM REFERENCES
      ------------------------------------------------------------------------ */
-  let activeCityKey = "vadodara";
-  let activeUnit = "c";
+  // Active temperature unit ("C" or "F") — never mutates sampleWeather
+  let unit = "C";
+
+  // Separate display copy so city searches never overwrite sampleWeather
+  let displayedWeather = { ...sampleWeather };
 
   const root = document.documentElement;
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -280,7 +71,7 @@
   const currentTempEl = document.getElementById("current-temp");
   const currentTempValueEl = document.getElementById("current-temp-value");
   const currentTempUnitLabelEl = document.getElementById("current-temp-unit-label");
-  const currentConditionIconEl = document.querySelector("#current-condition-icon use");
+  const currentConditionEmojiEl = document.getElementById("current-condition-emoji");
   const currentConditionEl = document.getElementById("current-condition");
   const currentFeelsEl = document.getElementById("current-feels");
   const currentHighEl = document.getElementById("current-high");
@@ -291,7 +82,7 @@
   const currentSunriseEl = document.getElementById("current-sunrise");
   const currentSunsetEl = document.getElementById("current-sunset");
 
-  const forecastCards = Array.from(document.querySelectorAll(".forecast-card"));
+  const forecastRowEl = document.getElementById("forecast-row");
   const unitButtons = Array.from(document.querySelectorAll(".unit-btn"));
   const atmosphereButtons = Array.from(document.querySelectorAll(".atmosphere-btn"));
   const contrastToggle = document.getElementById("contrast-toggle");
@@ -300,13 +91,82 @@
   /* ------------------------------------------------------------------------
      3. HELPER FUNCTIONS
      ------------------------------------------------------------------------ */
-  function convertTemp(celsius) {
-    if (activeUnit === "f") {
-      return Math.round((celsius * 9) / 5 + 32);
+
+  /**
+   * Convert a Celsius temperature to Fahrenheit (rounded whole number).
+   * Formula: F = (C × 9/5) + 32
+   */
+  function toFahrenheit(c) {
+    return Math.round((c * 9) / 5 + 32);
+  }
+
+  /**
+   * Convert a stored Celsius value only for display based on current unit.
+   */
+  function getDisplayTemp(celsius) {
+    if (unit === "F") {
+      return toFahrenheit(celsius);
     }
     return Math.round(celsius);
   }
 
+  /**
+   * Return a weather emoji for any condition label (case-insensitive).
+   */
+  function getWeatherEmoji(condition) {
+    const normalized = String(condition || "").trim().toLowerCase();
+
+    if (normalized.includes("partly")) return "🌤️";
+    if (normalized.includes("sun") || normalized.includes("clear day")) return "☀️";
+    if (normalized.includes("storm") || normalized.includes("thunder")) return "⛈️";
+    if (normalized.includes("rain") || normalized.includes("shower")) return "🌧️";
+    if (normalized.includes("snow")) return "❄️";
+    if (normalized.includes("night")) return "🌙";
+    if (normalized.includes("cloud") || normalized.includes("overcast")) return "☁️";
+
+    return "🌤️";
+  }
+
+  /**
+   * Map a weather condition string to one of the existing Week 1 CSS themes.
+   */
+  function getThemeFromCondition(condition) {
+    const normalized = String(condition || "").trim().toLowerCase();
+
+    if (normalized.includes("storm") || normalized.includes("thunder")) return "stormy";
+    if (normalized.includes("rain") || normalized.includes("shower")) return "rainy";
+    if (normalized.includes("snow")) return "snowy";
+    if (normalized.includes("night")) return "night";
+    if (normalized.includes("partly") || normalized.includes("cloud") || normalized.includes("overcast")) {
+      return "cloudy";
+    }
+    if (normalized.includes("sun") || normalized.includes("clear")) return "sunny";
+
+    return "cloudy";
+  }
+
+  /**
+   * Update the active atmospheric background layer and matching UI buttons.
+   */
+  function setAtmosphere(theme) {
+    if (!THEME_COLORS[theme]) return;
+
+    root.setAttribute("data-weather", theme);
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", THEME_COLORS[theme]);
+    }
+
+    atmosphereButtons.forEach((button) => {
+      const isActive = button.dataset.weatherBtn === theme;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  /**
+   * Format local clock time for the header using the active timezone.
+   */
   function formatLocalTime(timeZone) {
     try {
       return new Intl.DateTimeFormat("en-US", {
@@ -324,26 +184,9 @@
   }
 
   function updateClock() {
-    const cityData = WEATHER_DATA[activeCityKey];
     const now = new Date();
-    headerTimeEl.textContent = formatLocalTime(cityData.timeZone);
+    headerTimeEl.textContent = formatLocalTime(displayedWeather.timeZone);
     headerTimeEl.setAttribute("datetime", now.toISOString());
-  }
-
-  function setAtmosphere(weather) {
-    if (!THEME_COLORS[weather]) return;
-
-    root.setAttribute("data-weather", weather);
-
-    if (themeMeta) {
-      themeMeta.setAttribute("content", THEME_COLORS[weather]);
-    }
-
-    atmosphereButtons.forEach((button) => {
-      const isActive = button.dataset.weatherBtn === weather;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
   }
 
   function triggerTempEntrance() {
@@ -353,139 +196,158 @@
     currentTempEl.classList.add("is-updating");
   }
 
-  function renderTemperatures(cityData) {
-    const unitName = activeUnit === "f" ? "degrees Fahrenheit" : "degrees Celsius";
-
-    currentTempValueEl.textContent = String(convertTemp(cityData.tempC));
-    currentTempUnitLabelEl.textContent = unitName;
-    currentFeelsEl.textContent = convertTemp(cityData.feelsLikeC) + "°";
-    currentHighEl.textContent = convertTemp(cityData.highC) + "°";
-    currentLowEl.textContent = convertTemp(cityData.lowC) + "°";
-
-    forecastCards.forEach((card, index) => {
-      const dayData = cityData.forecast[index];
-      if (!dayData) return;
-
-      const highEl = card.querySelector(".temp-high");
-      const lowEl = card.querySelector(".temp-low");
-
-      if (highEl) {
-        highEl.innerHTML =
-          '<span class="sr-only">High </span>' + convertTemp(dayData.highC) + "°";
-      }
-      if (lowEl) {
-        lowEl.innerHTML =
-          '<span class="sr-only">Low </span>' + convertTemp(dayData.lowC) + "°";
-      }
-    });
-  }
-
-  function renderCity(cityKey, announceUpdate) {
-    const cityData = WEATHER_DATA[cityKey];
-    if (!cityData) return;
-
-    activeCityKey = cityKey;
-
-    headerLocationEl.textContent = cityData.shortLocation;
-    currentDateEl.textContent = cityData.date;
-    currentLocationEl.textContent = cityData.city + ", " + cityData.country;
-    currentConditionEl.textContent = cityData.condition;
-    currentDescriptionEl.textContent = cityData.description;
-    currentWindEl.textContent = cityData.wind;
-    currentHumidityEl.textContent = cityData.humidity;
-    currentSunriseEl.textContent = cityData.sunrise;
-    currentSunsetEl.textContent = cityData.sunset;
-
-    if (currentConditionIconEl) {
-      currentConditionIconEl.setAttribute("href", "#" + cityData.icon);
-    }
-
-    forecastCards.forEach((card, index) => {
-      const dayData = cityData.forecast[index];
-      if (!dayData) return;
-
-      const dayEl = card.querySelector(".forecast-day");
-      const condEl = card.querySelector(".forecast-condition");
-      const iconUse = card.querySelector(".forecast-icon use");
-
-      if (dayEl) dayEl.textContent = dayData.day;
-      if (condEl) condEl.textContent = dayData.condition;
-      if (iconUse) iconUse.setAttribute("href", "#" + dayData.icon);
-    });
-
-    renderTemperatures(cityData);
-    setAtmosphere(cityData.weather);
-    updateClock();
-
-    if (announceUpdate) {
-      triggerTempEntrance();
-      searchStatusEl.textContent =
-        "Showing sample conditions for " + cityData.city + ", " + cityData.country + ".";
-    }
+  /**
+   * Update the status line below the search bar cleanly.
+   */
+  function setSearchStatus(message, isError) {
+    searchStatusEl.textContent = message;
+    searchStatusEl.classList.toggle("is-error", Boolean(isError));
   }
 
   /* ------------------------------------------------------------------------
-     4. EVENT LISTENERS
+     4. DYNAMIC RENDERING FUNCTIONS
      ------------------------------------------------------------------------ */
 
-  /* Search against predefined sample cities */
+  /**
+   * Dynamically render the current weather hero section from a data object.
+   */
+  function renderCurrent(data) {
+    const locationLabel = data.country
+      ? `${data.city}, ${data.country}`
+      : data.city;
+    const shortLabel = data.country === "India"
+      ? `${data.city}, IN`
+      : locationLabel;
+    const unitName = unit === "F" ? "degrees Fahrenheit" : "degrees Celsius";
+
+    headerLocationEl.textContent = shortLabel;
+    currentDateEl.textContent = data.date;
+    currentLocationEl.textContent = locationLabel;
+
+    currentTempValueEl.textContent = String(getDisplayTemp(data.temp));
+    currentTempUnitLabelEl.textContent = unitName;
+
+    currentConditionEmojiEl.textContent = getWeatherEmoji(data.condition);
+    currentConditionEl.textContent = data.condition;
+
+    currentFeelsEl.textContent = `${getDisplayTemp(data.feelsLike)}°`;
+    currentHighEl.textContent = `${getDisplayTemp(data.high)}°`;
+    currentLowEl.textContent = `${getDisplayTemp(data.low)}°`;
+
+    currentDescriptionEl.textContent = data.description;
+    currentWindEl.textContent = data.windSpeed;
+    currentHumidityEl.textContent = data.humidity;
+    currentSunriseEl.textContent = data.sunrise;
+    currentSunsetEl.textContent = data.sunset;
+
+    // Stretch goal: match the atmospheric theme to the current condition
+    setAtmosphere(getThemeFromCondition(data.condition));
+  }
+
+  /**
+   * Dynamically generate all seven forecast cards from the daily array.
+   * Reuses the existing .forecast-card class to preserve Week 1 styling.
+   */
+  function renderForecast(days) {
+    const cardsMarkup = days
+      .map((day, index) => {
+        const emoji = getWeatherEmoji(day.condition);
+        const maxTemp = getDisplayTemp(day.max);
+        const minTemp = getDisplayTemp(day.min);
+        const currentAttr = index === 0 ? ' aria-current="date"' : "";
+
+        return `
+          <article class="forecast-card" role="listitem"${currentAttr}>
+            <p class="forecast-day">${day.day}</p>
+            <span class="weather-emoji forecast-emoji" aria-hidden="true">${emoji}</span>
+            <p class="forecast-condition">${day.condition}</p>
+            <p class="forecast-temps">
+              <span class="temp-high"><span class="sr-only">High </span>${maxTemp}°</span>
+              <span class="temp-low"><span class="sr-only">Low </span>${minTemp}°</span>
+            </p>
+          </article>
+        `;
+      })
+      .join("");
+
+    forecastRowEl.innerHTML = cardsMarkup;
+  }
+
+  /**
+   * Render both current conditions and the 7-day forecast together.
+   */
+  function renderDashboard() {
+    renderCurrent(displayedWeather);
+    renderForecast(sampleWeather.daily);
+    updateClock();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. EVENT LISTENERS
+     ------------------------------------------------------------------------ */
+
+  /* Functional city search (updates displayed city using sample data) */
   searchForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const rawQuery = searchInput.value.trim();
-    const normalized = rawQuery.toLowerCase();
+    const enteredCity = searchInput.value.trim();
 
-    if (!normalized) {
-      searchStatusEl.textContent =
-        "Enter a city name to explore. Available: " + AVAILABLE_CITIES + ".";
+    if (!enteredCity) {
+      setSearchStatus("Please enter a city name before searching.", true);
       searchInput.focus();
       return;
     }
 
-    const matchedKey = Object.keys(WEATHER_DATA).find((key) => {
-      const entry = WEATHER_DATA[key];
-      return (
-        key === normalized ||
-        entry.city.toLowerCase() === normalized ||
-        entry.city.toLowerCase().startsWith(normalized)
-      );
-    });
+    const isDefaultCity =
+      enteredCity.toLowerCase() === sampleWeather.city.toLowerCase();
 
-    if (matchedKey) {
-      searchInput.value = WEATHER_DATA[matchedKey].city;
-      renderCity(matchedKey, true);
-    } else {
-      searchStatusEl.textContent =
-        '"' + rawQuery + '" is not in the sample dataset. Try: ' + AVAILABLE_CITIES + ".";
-    }
+    displayedWeather = {
+      ...sampleWeather,
+      city: isDefaultCity ? sampleWeather.city : enteredCity,
+      country: isDefaultCity ? sampleWeather.country : ""
+    };
+
+    renderCurrent(displayedWeather);
+    triggerTempEntrance();
+
+    const displayName = displayedWeather.country
+      ? `${displayedWeather.city}, ${displayedWeather.country}`
+      : displayedWeather.city;
+
+    setSearchStatus(
+      `Showing sample weather data for ${displayName}.`,
+      false
+    );
   });
 
-  /* Temperature unit conversion (°C / °F) */
+  /* Celsius / Fahrenheit unit toggle (re-renders without mutating source data) */
   unitButtons.forEach((button) => {
     button.addEventListener("click", function () {
       const nextUnit = button.dataset.unit;
-      if (nextUnit === activeUnit) return;
+      if (nextUnit === unit) return;
 
-      activeUnit = nextUnit;
+      unit = nextUnit;
 
       unitButtons.forEach((btn) => {
-        const isSelected = btn.dataset.unit === activeUnit;
+        const isSelected = btn.dataset.unit === unit;
         btn.classList.toggle("is-active", isSelected);
         btn.setAttribute("aria-pressed", String(isSelected));
       });
 
-      renderTemperatures(WEATHER_DATA[activeCityKey]);
+      renderCurrent(displayedWeather);
+      renderForecast(sampleWeather.daily);
       triggerTempEntrance();
     });
   });
 
-  /* Preview weather atmosphere themes */
+  /* Manual atmosphere theme preview buttons (preserved from Week 1) */
   atmosphereButtons.forEach((button) => {
     button.addEventListener("click", function () {
-      const weather = button.dataset.weatherBtn;
-      setAtmosphere(weather);
-      searchStatusEl.textContent =
-        "Atmosphere set to " + weather.charAt(0).toUpperCase() + weather.slice(1) + ".";
+      const theme = button.dataset.weatherBtn;
+      setAtmosphere(theme);
+
+      const themeName = theme.charAt(0).toUpperCase() + theme.slice(1);
+      setSearchStatus(`Atmosphere set to ${themeName}.`, false);
     });
   });
 
@@ -514,7 +376,13 @@
     motionToggle.setAttribute("aria-pressed", "true");
   }
 
-  /* Initialize clock and refresh every minute */
-  updateClock();
+  /* ------------------------------------------------------------------------
+     6. INITIALIZATION
+     ------------------------------------------------------------------------ */
+  renderDashboard();
+  setSearchStatus(
+    `Showing sample weather data for ${sampleWeather.city}, ${sampleWeather.country}.`,
+    false
+  );
   window.setInterval(updateClock, 60000);
 })();
